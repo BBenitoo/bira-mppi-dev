@@ -1,0 +1,228 @@
+{
+  "planner": {
+    "cost_config": {
+      "collision_decay": 20.0,
+      "collision_temporal_decay": 0.98,
+      "collision_weight": 100.0,
+      "goal_weight": 0.1,
+      "smoothness_weight": 0.1,
+      "terminal_weight": 0.1
+    },
+    "extra_clearance": 0.0,
+    "horizon": 40,
+    "mode_names": [
+      "nominal",
+      "pass_left",
+      "pass_right",
+      "yield",
+      "pass_first"
+    ],
+    "mode_parameters": {
+      "angular_first_center": 0.25,
+      "angular_first_width": 0.1,
+      "angular_pulse_amplitude": 0.3,
+      "angular_second_center": 0.75,
+      "angular_second_width": 0.1,
+      "pass_first_speed_increment": 0.4,
+      "speed_profile_width": 0.35,
+      "yield_speed_scale": 0.25
+    },
+    "mppi_lambda": 0.1,
+    "mppi_sigma": [
+      0.1,
+      0.35
+    ],
+    "prediction_chunk_size": null,
+    "samples_per_mode": {
+      "nominal": 180,
+      "pass_first": 180,
+      "pass_left": 180,
+      "pass_right": 180,
+      "yield": 180
+    }
+  },
+  "variants": {
+    "mode-mppi-cv": {
+      "experiment_mode": "deterministic_vrc",
+      "id": "mode-mppi-cv",
+      "inference": null,
+      "predictor": "constant_velocity",
+      "risk": null,
+      "rng": {
+        "fixed_seed": null,
+        "planner_seed": "env_seed_plus_offset",
+        "uncertainty_seed": "unused"
+      },
+      "stochastic_backend": "eager"
+    },
+    "mode-mppi-vrc": {
+      "experiment_mode": "deterministic_vrc",
+      "id": "mode-mppi-vrc",
+      "inference": null,
+      "predictor": "vrc",
+      "risk": null,
+      "rng": {
+        "fixed_seed": null,
+        "planner_seed": "env_seed_plus_offset",
+        "uncertainty_seed": "unused"
+      },
+      "stochastic_backend": "eager"
+    },
+    "mode-mppi-vrc-fep-mean-cvar": {
+      "experiment_mode": "belief_mean_cvar",
+      "id": "mode-mppi-vrc-fep-mean-cvar",
+      "inference": {
+        "application": "online",
+        "config": {
+          "Q_rho": 0.001,
+          "kappa_min": 0.05,
+          "noise_covariance": [
+            [
+              0.09,
+              0.0
+            ],
+            [
+              0.0,
+              0.09
+            ]
+          ],
+          "rho_max": 2.0,
+          "rho_prior_mean": 1.0,
+          "rho_prior_var": 0.36,
+          "update_method": "linear_gaussian"
+        },
+        "method": "gaussian_bayes"
+      },
+      "predictor": "vrc",
+      "risk": {
+        "S": 16,
+        "alpha": 0.8,
+        "beta": 0.4,
+        "risk_mode": "mean_cvar"
+      },
+      "rng": {
+        "fixed_seed": null,
+        "planner_seed": "env_seed_plus_offset",
+        "uncertainty_seed": "planner_seed"
+      },
+      "stochastic_backend": "eager"
+    },
+    "mode-mppi-vrc-fep-mean": {
+      "experiment_mode": "belief_mean",
+      "id": "mode-mppi-vrc-fep-mean",
+      "inference": {
+        "application": "online",
+        "config": {
+          "Q_rho": 0.001,
+          "kappa_min": 0.05,
+          "noise_covariance": [
+            [
+              0.09,
+              0.0
+            ],
+            [
+              0.0,
+              0.09
+            ]
+          ],
+          "rho_max": 2.0,
+          "rho_prior_mean": 1.0,
+          "rho_prior_var": 0.36,
+          "update_method": "linear_gaussian"
+        },
+        "method": "gaussian_bayes"
+      },
+      "predictor": "vrc",
+      "risk": {
+        "S": 16,
+        "alpha": 0.8,
+        "beta": 0.0,
+        "risk_mode": "mean"
+      },
+      "rng": {
+        "fixed_seed": null,
+        "planner_seed": "env_seed_plus_offset",
+        "uncertainty_seed": "planner_seed"
+      },
+      "stochastic_backend": "eager"
+    },
+    "mode-mppi-vrc-fep-cvar": {
+      "experiment_mode": "belief_cvar",
+      "id": "mode-mppi-vrc-fep-cvar",
+      "inference": {
+        "application": "online",
+        "config": {
+          "Q_rho": 0.001,
+          "kappa_min": 0.05,
+          "noise_covariance": [
+            [
+              0.09,
+              0.0
+            ],
+            [
+              0.0,
+              0.09
+            ]
+          ],
+          "rho_max": 2.0,
+          "rho_prior_mean": 1.0,
+          "rho_prior_var": 0.36,
+          "update_method": "linear_gaussian"
+        },
+        "method": "gaussian_bayes"
+      },
+      "predictor": "vrc",
+      "risk": {
+        "S": 16,
+        "alpha": 0.8,
+        "beta": 0.0,
+        "risk_mode": "cvar"
+      },
+      "rng": {
+        "fixed_seed": null,
+        "planner_seed": "env_seed_plus_offset",
+        "uncertainty_seed": "planner_seed"
+      },
+      "stochastic_backend": "eager"
+    }
+  },
+  "planner_seed_offset": 1000000,
+  "environment_asset": "socnavgym.yaml",
+  "environment_sha256": "a0da2f08b50878aa6ddd66a082e2a0db7e813481bf710f4fff3e1a8420e3d0f1",
+  "robot_start": [
+    -4.0,
+    -4.0
+  ],
+  "robot_goal": [
+    4.0,
+    4.0
+  ],
+  "map_size_metres": [
+    12,
+    12
+  ],
+  "episode_length": 350,
+  "time_step": 0.1,
+  "default_device": "cuda",
+  "simulator": {
+    "socnavgym_commit": "1ef13ee604b71730e9ec7f2d9fd9cb2e8b796549",
+    "rvo2_source_commit": "c2c46ba8d59556aa10faf03479293236efea154d",
+    "original_rvo2_binary_sha256": "706b04548781030d3366176ffa39d4c2e44afa6d7ae2a8ce675423489fd7c80f",
+    "human_goal_reached_policy": "geometric-only-v1"
+  },
+  "original_runtime": {
+    "cuda_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "cudnn": 92400,
+    "device": "cuda",
+    "gymnasium": "0.29.1",
+    "numpy": "1.26.4",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+    "pyrvo2": "0.0.0",
+    "python": "3.11.16",
+    "socnavgym": "0.1.0",
+    "socnavgym_commit": "1ef13ee604b71730e9ec7f2d9fd9cb2e8b796549",
+    "socnavgym_human_goal_policy": "geometric-only-v1",
+    "torch": "2.14.0+cu130",
+    "torch_cuda_runtime": "13.0"
+  }
+}

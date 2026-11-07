@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bira-mppi"
+version = "0.1.0"
+description = "Belief-Informed Responsiveness-Aware Model Predictive Path Integral Control"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = ["Operating System :: POSIX :: Linux"]
+dependencies = ["numpy", "PyYAML", "torch"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8,<4"]
+# Simulator dependencies; installation details are in README.md.
+socnav = [
+    "matplotlib>=3.8,<4",
+    "Cython==0.29.36",
+    "gymnasium==0.29.1",
+    "numpy==1.26.4",
+    "opencv-python-headless>=4.8,<4.12",
+    "shapely>=2,<3",
+    "dgl==1.1.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bira_mppi*"]
+
+[tool.setuptools.package-data]
+bira_mppi = ["experiments/navigation/configs/*.json", "experiments/navigation/configs/*.yaml", "experiments/belief/configs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

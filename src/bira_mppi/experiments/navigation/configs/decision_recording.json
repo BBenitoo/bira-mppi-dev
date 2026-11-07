@@ -1,0 +1,11 @@
+{
+  "condition": "avoid00",
+  "seed": 1030,
+  "times_seconds": [
+    10.0,
+    12.0,
+    14.4,
+    18.0
+  ],
+  "requires": "recorded planner decisions and executed trajectories"
+}

@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying BIRA-MPPI paper."
+type: software
+title: "BIRA-MPPI: Belief-Informed Responsiveness-Aware Model Predictive Path Integral Control"
+version: 0.1.0
+abstract: "Structured MPPI with candidate-conditioned Virtual Risk Corridor prediction, online responsiveness inference, and Mean-CVaR planning."

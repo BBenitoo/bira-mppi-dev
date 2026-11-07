@@ -1,0 +1,14 @@
+# Target: Ubuntu x86_64 with an NVIDIA GPU and CUDA-enabled PyTorch.
+name: bira-mppi
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - git
+  # For the Python-RVO2 C++ extension.
+  - cmake>=3.16,<4
+  - make
+  - cxx-compiler
+  - pip:
+      - -e .[socnav,plot]

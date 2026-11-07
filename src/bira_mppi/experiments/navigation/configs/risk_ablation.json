@@ -1,0 +1,45 @@
+{
+  "provenance_status": "navigation experiment configurations and episode metrics",
+  "planners": [
+    "mode-mppi-vrc-fep-mean",
+    "mode-mppi-vrc-fep-cvar",
+    "mode-mppi-vrc-fep-mean-cvar"
+  ],
+  "condition": 0.0,
+  "robot_force_params": {
+    "decay": 0.35,
+    "influence_cutoff": 2.5,
+    "maximum_force": 1.6,
+    "strength": 0.5
+  },
+  "reported_columns": [
+    "success_percent",
+    "collision_percent",
+    "computation_ms"
+  ],
+  "reported": {
+    "mode-mppi-vrc-fep-mean": [
+      70.0,
+      23.33,
+      58.09
+    ],
+    "mode-mppi-vrc-fep-cvar": [
+      70.0,
+      23.33,
+      58.22
+    ],
+    "mode-mppi-vrc-fep-mean-cvar": [
+      86.67,
+      10.0,
+      58.21
+    ]
+  },
+  "provenance": {
+    "dataset": "outputs/socnavgym/pilot-orca10-fep3-30seeds-avoid00-temporal098-force05-max16",
+    "run_config_sha256": "bc6ffd05b37624cbe29d025e55547f73d3f55f07b7ef2514196b9f29b1c25f9d",
+    "verified_episodes": 90
+  },
+  "output_family": "pilot-orca10-fep3-30seeds-avoid00-temporal098-force05-max16",
+  "seed_start": 1000,
+  "seed_count": 30
+}

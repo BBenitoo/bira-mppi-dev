@@ -1,0 +1,145 @@
+{
+  "provenance_status": "navigation experiment configurations and episode metrics",
+  "output_family": "orca10-cv-vrc-fep-mean-cvar-50seeds-avoid00-05-10-force15-max25-temporal098",
+  "conditions": {
+    "avoid00": 0.0,
+    "avoid05": 0.5,
+    "avoid10": 1.0
+  },
+  "seed_start": 1000,
+  "seed_count": 50,
+  "planners": [
+    "mode-mppi-cv",
+    "mode-mppi-vrc",
+    "mode-mppi-vrc-fep-mean-cvar"
+  ],
+  "dynamic_humans": 10,
+  "map_size_metres": [
+    12,
+    12
+  ],
+  "robot_start": [
+    -4,
+    -4
+  ],
+  "robot_goal": [
+    4,
+    4
+  ],
+  "time_step": 0.1,
+  "horizon": 40,
+  "samples_per_mode": {
+    "nominal": 180,
+    "pass_left": 180,
+    "pass_right": 180,
+    "yield": 180,
+    "pass_first": 180
+  },
+  "mppi_lambda": 0.1,
+  "mppi_sigma": [
+    0.1,
+    0.35
+  ],
+  "robot_force_params": {
+    "strength": 1.5,
+    "maximum_force": 2.5,
+    "decay": 0.35,
+    "influence_cutoff": 2.5
+  },
+  "collision_temporal_decay": 0.98,
+  "belief": {
+    "method": "gaussian_bayes",
+    "rho_prior_mean": 1.0,
+    "rho_prior_var": 0.36,
+    "rho_max": 2.0
+  },
+  "risk": {
+    "risk_mode": "mean_cvar",
+    "S": 16,
+    "alpha": 0.8,
+    "beta": 0.4
+  },
+  "reported_columns": [
+    "success_percent",
+    "collision_percent",
+    "navigation_seconds",
+    "path_metres",
+    "computation_ms"
+  ],
+  "reported": {
+    "avoid00": {
+      "mode-mppi-cv": [
+        74,
+        20,
+        23.13,
+        14.97,
+        9.17
+      ],
+      "mode-mppi-vrc": [
+        50,
+        36,
+        23.09,
+        13.71,
+        31.56
+      ],
+      "mode-mppi-vrc-fep-mean-cvar": [
+        82,
+        14,
+        23.32,
+        15.14,
+        57.98
+      ]
+    },
+    "avoid05": {
+      "mode-mppi-cv": [
+        74,
+        12,
+        22.77,
+        14.59,
+        9.13
+      ],
+      "mode-mppi-vrc": [
+        68,
+        16,
+        25.06,
+        13.65,
+        31.6
+      ],
+      "mode-mppi-vrc-fep-mean-cvar": [
+        88,
+        4,
+        22.7,
+        15.11,
+        57.95
+      ]
+    },
+    "avoid10": {
+      "mode-mppi-cv": [
+        84,
+        6,
+        23.91,
+        14.92,
+        9.13
+      ],
+      "mode-mppi-vrc": [
+        72,
+        12,
+        22.84,
+        13.46,
+        31.61
+      ],
+      "mode-mppi-vrc-fep-mean-cvar": [
+        86,
+        4,
+        23.95,
+        15.08,
+        58.06
+      ]
+    }
+  },
+  "provenance": {
+    "dataset": "outputs/socnavgym/orca10-cv-vrc-fep-mean-cvar-50seeds-avoid00-05-10-force15-max25-temporal098",
+    "run_config_sha256": "787e949afc587b9474f7ee69e4b47c69043bd5d39c41636c4e5cb6b9bab959ec",
+    "verified_episodes": 450
+  }
+}

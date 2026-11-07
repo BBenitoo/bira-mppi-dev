@@ -1,0 +1,22 @@
+{
+  "output_family": "bira-belief-separation-orca3-force1525-v1",
+  "dynamic_humans": 3,
+  "scene": "staggered_orca_abc_v1",
+  "seed_start": 1000,
+  "seed_count": 50,
+  "probabilities": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "checkpoints": [
+    5,
+    10,
+    20
+  ],
+  "primary_checkpoint": 20,
+  "bootstrap_seed": 7301,
+  "bootstrap_samples": 2000,
+  "requires": "SocNavGym/RVO2 for simulation; saved belief records for aggregation",
+  "configuration_status": "three-pedestrian staggered ORCA encounters with paired seeds"
+}
