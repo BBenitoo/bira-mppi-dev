@@ -198,3 +198,19 @@ An unchanged run resumes completed seeds. Use a separate output directory when
 changing configuration, source code or runtime. Fig. 3 recording reads a completed
 Table I run and requires its saved configuration, source archive and matching
 runtime; aggregation generates figures from the resulting recording.
+
+### Single-scene navigation demo
+
+With the `bira-mppi` environment active and FFmpeg with `libx264` on your path,
+run this file from the project root.
+
+```bash
+python demo_navigation.py
+```
+
+The script runs all three Table I planners on `avoid00` with seed `1030`.
+It saves the Table I results, the verified Figure 3 recording, the paper
+snapshots, and **`outputs/demo-avoid00-seed1030/avoid00-seed1030.mp4`**.
+The video follows BIRA-MPPI from its initial pose through its final action at
+the simulation frame rate. Running the script again renders the saved recording.
+Use `--output-dir PATH` with a new directory for a fresh simulation.
